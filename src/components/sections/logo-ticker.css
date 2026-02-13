@@ -1,0 +1,66 @@
+.logo-ticker-section {
+    padding: 2rem 0;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.logo-ticker-label {
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+}
+
+.ticker-container {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.ticker-track {
+    display: flex;
+    gap: 4rem;
+    width: max-content;
+    animation: ticker 30s linear infinite;
+}
+
+.ticker-item {
+    color: var(--foreground);
+    font-weight: 700;
+    font-size: 1.5rem;
+    opacity: 0.5;
+    white-space: nowrap;
+}
+
+.ticker-container::before,
+.ticker-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 100px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.ticker-container::before {
+    left: 0;
+    background: linear-gradient(to right, var(--background), transparent);
+}
+
+.ticker-container::after {
+    right: 0;
+    background: linear-gradient(to left, var(--background), transparent);
+}
+
+@keyframes ticker {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-33.33%);
+    }
+}
